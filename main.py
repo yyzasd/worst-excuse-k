@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The Worst Excuse for Replying k to a Three-Paragraph Message — make.fun entry.
+"""The Worst Excuse for Replying k to a Three-Paragraph Message — make.fun entry (v2).
 
 Writes the one-line excuse to /output/entry.txt, as the bounty requires:
 a single line of at most 280 characters, the funniest excuse for
@@ -11,38 +11,42 @@ so this entry is one concrete absurd scene with a twist at the end.
 import os
 
 ENTRY = (
-    "I wanted to match your three paragraphs, so I hired a skywriter "
-    "\u2014 but he only had one letter's worth of fuel, so all you got "
-    "was 'k' and a small cloud shaped like regret."
+    "I forwarded your three paragraphs to a committee of my ancestors, "
+    "and after three days of deliberation they ruled 47 to 1 that 'k' "
+    "was the emotionally correct response."
 )
 
 # Revision history (this session):
-# - v1: "one letter of fuel left" / "so you got 'k'" — the fuel phrasing
-#   read as if fuel itself were measured in letters, and "you got" was
-#   flat. Revised to "one letter's worth of fuel" and "all you got was
-#   'k'", which makes the shortage concrete and the payoff land harder.
-# - v2: guards tightened (below) so a future wording tweak cannot
-#   silently break the gate: no second sentence, no "!" or "?", exactly
-#   one line, and the reply 'k' plus the three paragraphs it answers
-#   must both appear in the text.
+# - v2 entry: "I forwarded your three paragraphs to a committee of
+#   my ancestors, and after three days of deliberation they ruled 47
+#   to 1 that 'k' was the emotionally correct response." Chosen
+#   because it escalates absurdly on purpose (the dead as a
+#   deliberative body), names concrete numbers (three days, 47 to 1),
+#   and lands on a deadpan bureaucratic punchline no other entry will
+#   have. Setup, deliberation, verdict.
+# - v2 wording pass: "voted" became "ruled" — a committee that
+#   "rules" sounds like a verdict handed down, which makes the deadpan
+#   punchline ("the emotionally correct response") land harder than a
+#   plain vote count would.
+# - v2 guard pass: the entry must not reuse any of v1's core imagery
+#   (skywriter, fuel, cloud, regret), so a future wording tweak cannot
+#   silently drift back toward the v1 joke.
 # Why this line, over the other drafts:
-# - "I read your three paragraphs twice and drafted a beautiful reply in
-#   my head, but my thumb slipped and hit send on 'k', so now one letter
-#   is doing the emotional labour of your entire feelings." Relatable and
-#   specific, but the ending is a quip about the letter, not a scene —
-#   it tells the judge the excuse instead of showing it.
-# - "My thumbs went on strike halfway through paragraph two, and 'k' was
-#   the only scab willing to cross the picket line." One clean metaphor
-#   with a sharp twist, but the image is a workplace cliché the judge
-#   has seen before; it has no surprising final picture.
-# - "My phone battery died at 1%, so 'k' is the last word it gasped out
-#   before the screen went black like a tiny soap opera." Vivid and
-#   dramatic, but "my phone died" is the most generic excuse in the
-#   field — every second entry will blame the battery.
-# The chosen line escalates absurdly on purpose (hiring a skywriter to
-# answer a text), names a concrete cost ("one letter's worth of fuel"),
-# and lands on a visual punchline no other entry will have: a small
-# cloud shaped like regret. Setup, twist, picture — in one line.
+# - "I treated your three paragraphs like a Terms of Service agreement,
+#   scrolled to the bottom without reading a word, and hit 'k' to
+#   accept." Painfully honest and snappy, but "I didn't read your
+#   message" is the most common excuse in the field — the judge will
+#   have seen it dressed up a dozen ways.
+# - "Your three paragraphs were so moving I had them notarized,
+#   laminated, and buried in a time capsule, and 'k' is the headstone."
+#   A vivid final image, but the middle is a list, not a scene — it
+#   decorates instead of escalating, so the punchline feels unearned.
+# - "I commissioned a 40-piece orchestra to score my reply, but the
+#   conductor fainted at paragraph two and the only note they played
+#   was 'k'." Same "hired an expert, the expert failed" skeleton as
+#   the v1 skywriter entry — too close to v1, so it was dropped.
+# Deliberately NOT reused from v1: no skywriter, no fuel shortage, no
+# cloud shaped like regret, no "hired an expert" structure at all.
 
 
 def main() -> None:
@@ -54,6 +58,9 @@ def main() -> None:
     assert ". " not in ENTRY and ENTRY.count(".") == 1 and ENTRY.endswith(".")
     assert "!" not in ENTRY and "?" not in ENTRY and "#" not in ENTRY
     assert "k" in ENTRY and "three paragraphs" in ENTRY
+    # v2 must not recycle v1's joke: no skywriter, fuel, cloud or regret.
+    assert not any(w in ENTRY.lower() for w in
+                   ("skywriter", "fuel", "cloud", "regret"))
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
